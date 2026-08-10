@@ -2,9 +2,14 @@
 
 *[한국어](https://github.com/plzhans/ha-commax-ruvie-web/blob/main/README.md) · English*
 
+[![GitHub](https://img.shields.io/badge/GitHub-plzhans%2Fha--commax--ruvie--web-181717?logo=github)](https://github.com/plzhans/ha-commax-ruvie-web)
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/hacs/integration)
 [![Release](https://img.shields.io/github/v/release/plzhans/ha-commax-ruvie-web)](https://github.com/plzhans/ha-commax-ruvie-web/releases)
+[![Downloads](https://img.shields.io/github/downloads/plzhans/ha-commax-ruvie-web/total)](https://github.com/plzhans/ha-commax-ruvie-web/releases)
+[![Stars](https://img.shields.io/github/stars/plzhans/ha-commax-ruvie-web)](https://github.com/plzhans/ha-commax-ruvie-web/stargazers)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/plzhans/ha-commax-ruvie-web/blob/main/LICENSE)
+
+[![Open in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=plzhans&repository=ha-commax-ruvie-web&category=integration)
 
 Connects a COMMAX Ruvie wall-pad to Home Assistant. Everything you do at the
 wall-pad — lights, heating, ventilation, curtains — becomes available on your
