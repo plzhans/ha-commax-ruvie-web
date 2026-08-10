@@ -45,13 +45,20 @@ class CommaxRuvieEntity(CoordinatorEntity[CommaxRuvieCoordinator]):
         else:
             device_translation_key = f"{base_key}_single"
 
+        # Put the wall-pad number in the model so it survives a rename: the
+        # device page still shows e.g. "Light 1" after the user renames the
+        # device to "거실 조명".
+        model = self.spec.name
+        if device_placeholders:
+            model = f"{self.spec.name} {key.order}"
+
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, f"{hub_id}:{key.category}:{key.order}")},
             translation_key=device_translation_key,
             translation_placeholders=device_placeholders,
             via_device=(DOMAIN, hub_id),
             manufacturer=MANUFACTURER,
-            model=self.spec.name,
+            model=model,
         )
 
         # The device already names the physical unit, so its primary entity has
@@ -71,8 +78,17 @@ class CommaxRuvieEntity(CoordinatorEntity[CommaxRuvieCoordinator]):
 
     @property
     def extra_state_attributes(self) -> dict[str, Any]:
-        """Expose the raw wall-pad payload for troubleshooting and templates."""
-        return {"raw": self.values}
+        """Surface the wall-pad address and raw payload.
+
+        ``order`` is the wall-pad's number for this device (Light 1..8, ...); it
+        never changes, so it stays a reliable reference after the entity is
+        renamed. The full payload is kept under ``raw`` for troubleshooting.
+        """
+        return {
+            "category": self.key.category,
+            "order": self.key.order,
+            "raw": self.values,
+        }
 
     # -- convenience --------------------------------------------------------
     def value(self, *candidates: str) -> str | None:

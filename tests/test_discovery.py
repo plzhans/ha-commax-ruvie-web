@@ -44,16 +44,21 @@ class FakeClient:
         )
 
 
-async def test_discovery_uses_reported_counts() -> None:
+async def test_discovery_probes_past_the_reported_count() -> None:
+    """The reported count is not trusted; probing confirms the real boundary.
+
+    Some firmware under-reports (a `light` count of 7 still answers for order 8),
+    so discovery reads one past the last real device to find where it faults.
+    """
     client = FakeClient({"Light": 3, "Boiler": 1, "Curtain": 0}, report_counts=True)
 
     discovery = await async_discover(client)
 
     assert discovery.orders("Light") == [1, 2, 3]
     assert discovery.orders("Boiler") == [1]
-    # A reported count of 3 must be trusted rather than probed past.
-    light_orders = [order for category, order in client.reads if category == "Light"]
-    assert light_orders == [1, 2, 3]
+    # Order 4 is probed (and faults), which is how the boundary is found.
+    light_reads = [order for category, order in client.reads if category == "Light"]
+    assert light_reads == [1, 2, 3, 4]
 
 
 async def test_a_reported_zero_skips_the_category_entirely() -> None:
@@ -97,10 +102,11 @@ async def test_probing_stops_at_the_first_gap() -> None:
     assert light_orders == [1, 2]
 
 
-async def test_reported_count_is_capped_by_max_order() -> None:
-    """A bogus count must not spawn unbounded probing."""
+async def test_probing_is_bounded_by_max_order() -> None:
+    """Probing stops at ``max_order`` so a device that never faults is bounded."""
     client = FakeClient({"Light": 999}, report_counts=True)
 
     discovery = await async_discover(client)
 
-    assert discovery.orders("Light") == [1, 2, 3, 4, 5, 6, 7, 8]
+    # Light's max_order is 12, so probing cannot run away.
+    assert discovery.orders("Light") == [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]

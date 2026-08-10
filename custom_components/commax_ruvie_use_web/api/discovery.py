@@ -34,7 +34,7 @@ async def async_discover(client: RuvieClient) -> Discovery:
         if count == 0:
             _LOGGER.debug("%s reported as not installed", spec.category)
             continue
-        orders = await _async_orders_for(client, spec, count)
+        orders = await _async_orders_for(client, spec)
         discovery.devices.extend(
             DeviceKey(category=spec.category, order=order) for order in orders
         )
@@ -64,13 +64,17 @@ async def _async_reported_counts(client: RuvieClient) -> dict[str, int]:
     return counts
 
 
-async def _async_orders_for(
-    client: RuvieClient, spec: CategorySpec, count: int | None
-) -> list[int]:
-    """Return the orders that actually answer for ``spec``."""
-    limit = spec.max_order if count is None else min(count, spec.max_order)
+async def _async_orders_for(client: RuvieClient, spec: CategorySpec) -> list[int]:
+    """Return the orders that actually answer for ``spec``.
+
+    The reported ``count`` is only used to skip a category entirely (handled by
+    the caller when it is 0); it is *not* trusted as an upper bound. Some
+    firmware under-reports -- a home with a ``light`` count of 7 can still answer
+    for order 8 -- so probing runs up to ``max_order`` and stops at the first
+    order that faults or comes back empty.
+    """
     orders: list[int] = []
-    for order in range(1, limit + 1):
+    for order in range(1, spec.max_order + 1):
         try:
             item = await client.async_get_item(spec.category, order)
         except RuvieFaultError, RuvieResponseError:
