@@ -45,3 +45,7 @@ jobs:
         uses: hacs/action@main
         with:
           category: integration
+          # Brand icons live in the home-assistant/brands repository, submitted
+          # separately. Not required for custom-repository installs, so it is
+          # ignored here rather than blocking CI.
+          ignore: brands
