@@ -172,45 +172,87 @@
   },
   "device": {
     "light": {
+      "name": "Light {order}"
+    },
+    "light_single": {
       "name": "Light"
     },
     "bundle_light": {
+      "name": "All lights {order}"
+    },
+    "bundle_light_single": {
       "name": "All lights"
     },
     "boiler": {
+      "name": "Boiler {order}"
+    },
+    "boiler_single": {
       "name": "Boiler"
     },
     "fcu": {
+      "name": "FCU {order}"
+    },
+    "fcu_single": {
       "name": "FCU"
     },
     "system_aircon": {
+      "name": "Air conditioner {order}"
+    },
+    "system_aircon_single": {
       "name": "Air conditioner"
     },
     "fan_system": {
+      "name": "Ventilation {order}"
+    },
+    "fan_system_single": {
       "name": "Ventilation"
     },
     "curtain": {
+      "name": "Curtain {order}"
+    },
+    "curtain_single": {
       "name": "Curtain"
     },
     "outlet": {
+      "name": "Outlet {order}"
+    },
+    "outlet_single": {
       "name": "Outlet"
     },
     "gas_valve": {
+      "name": "Gas valve {order}"
+    },
+    "gas_valve_single": {
       "name": "Gas valve"
     },
     "door_lock": {
+      "name": "Door lock {order}"
+    },
+    "door_lock_single": {
       "name": "Door lock"
     },
     "smart_metering": {
+      "name": "Metering {order}"
+    },
+    "smart_metering_single": {
       "name": "Metering"
     },
     "ready_power_shout_off_switch": {
+      "name": "Standby power cutoff {order}"
+    },
+    "ready_power_shout_off_switch_single": {
       "name": "Standby power cutoff"
     },
     "room_auto": {
+      "name": "Room automation {order}"
+    },
+    "room_auto_single": {
       "name": "Room automation"
     },
     "rf": {
+      "name": "RF module {order}"
+    },
+    "rf_single": {
       "name": "RF module"
     }
   }

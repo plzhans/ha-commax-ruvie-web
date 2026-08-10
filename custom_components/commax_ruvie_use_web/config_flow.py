@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 import logging
+import os
 from typing import Any
 
 from homeassistant.config_entries import (
@@ -116,6 +117,24 @@ def _flatten(user_input: dict[str, Any]) -> dict[str, Any]:
     return flat
 
 
+def _dev_suggested() -> dict[str, str]:
+    """Pre-fill the setup form from ``RUVIE_DEV_*`` environment variables.
+
+    A local-development convenience only: the variables are never set in a
+    normal Home Assistant install, so this returns an empty dict there and the
+    form behaves exactly as before.
+    """
+    env = os.environ
+    suggested: dict[str, str] = {}
+    if value := env.get("RUVIE_DEV_USER"):
+        suggested[CONF_USERNAME] = value
+    if value := env.get("RUVIE_DEV_PASSWORD"):
+        suggested[CONF_PASSWORD] = value
+    if value := env.get("RUVIE_DEV_PROXY"):
+        suggested[CONF_PROXY_AUTH] = value
+    return suggested
+
+
 STEP_REAUTH_SCHEMA = vol.Schema(
     {
         vol.Required(CONF_PASSWORD): TextSelector(
@@ -151,7 +170,7 @@ class CommaxRuvieConfigFlow(ConfigFlow, domain=DOMAIN):
         return self.async_show_form(
             step_id="user",
             data_schema=self.add_suggested_values_to_schema(
-                STEP_USER_SCHEMA, user_input or {}
+                STEP_USER_SCHEMA, user_input or _dev_suggested()
             ),
             errors=errors,
         )

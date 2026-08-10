@@ -172,45 +172,87 @@
   },
   "device": {
     "light": {
+      "name": "조명 {order}"
+    },
+    "light_single": {
       "name": "조명"
     },
     "bundle_light": {
+      "name": "일괄조명 {order}"
+    },
+    "bundle_light_single": {
       "name": "일괄조명"
     },
     "boiler": {
+      "name": "보일러 {order}"
+    },
+    "boiler_single": {
       "name": "보일러"
     },
     "fcu": {
+      "name": "FCU {order}"
+    },
+    "fcu_single": {
       "name": "FCU"
     },
     "system_aircon": {
+      "name": "시스템에어컨 {order}"
+    },
+    "system_aircon_single": {
       "name": "시스템에어컨"
     },
     "fan_system": {
+      "name": "환기 {order}"
+    },
+    "fan_system_single": {
       "name": "환기"
     },
     "curtain": {
+      "name": "커튼 {order}"
+    },
+    "curtain_single": {
       "name": "커튼"
     },
     "outlet": {
+      "name": "콘센트 {order}"
+    },
+    "outlet_single": {
       "name": "콘센트"
     },
     "gas_valve": {
+      "name": "가스밸브 {order}"
+    },
+    "gas_valve_single": {
       "name": "가스밸브"
     },
     "door_lock": {
+      "name": "도어락 {order}"
+    },
+    "door_lock_single": {
       "name": "도어락"
     },
     "smart_metering": {
+      "name": "검침 {order}"
+    },
+    "smart_metering_single": {
       "name": "검침"
     },
     "ready_power_shout_off_switch": {
+      "name": "대기전력차단 {order}"
+    },
+    "ready_power_shout_off_switch_single": {
       "name": "대기전력차단"
     },
     "room_auto": {
+      "name": "방 자동화 {order}"
+    },
+    "room_auto_single": {
       "name": "방 자동화"
     },
     "rf": {
+      "name": "RF 모듈 {order}"
+    },
+    "rf_single": {
       "name": "RF 모듈"
     }
   }

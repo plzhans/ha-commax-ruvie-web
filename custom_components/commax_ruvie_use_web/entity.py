@@ -32,26 +32,32 @@ class CommaxRuvieEntity(CoordinatorEntity[CommaxRuvieCoordinator]):
         hub_id = str(entry.unique_id)
         self._attr_unique_id = f"{hub_id}_{key.category}_{key.order}"
 
-        # One Home Assistant device per category (조명 / 보일러 / 검침 ...), all
-        # hanging off the wall-pad hub via `via_device`. This lets the user
-        # disable a whole category -- or a single entity inside it -- when part
-        # of the installation does not work.
+        # One Home Assistant device per *physical* device (조명 1, 조명 2,
+        # 보일러 1, ...), each hanging off the wall-pad hub via `via_device`.
+        # Splitting per device lets the user assign each one to an area/room,
+        # which is what carries through to HomeKit; the wall-pad itself reports
+        # no room information.
+        base_key = _translation_key(key.category)
+        device_placeholders: dict[str, str] = {}
+        if len(coordinator.keys_for(key.category)) > 1:
+            device_translation_key = base_key
+            device_placeholders = {"order": str(key.order)}
+        else:
+            device_translation_key = f"{base_key}_single"
+
         self._attr_device_info = DeviceInfo(
-            identifiers={(DOMAIN, f"{hub_id}:{key.category}")},
-            translation_key=_translation_key(key.category),
+            identifiers={(DOMAIN, f"{hub_id}:{key.category}:{key.order}")},
+            translation_key=device_translation_key,
+            translation_placeholders=device_placeholders,
             via_device=(DOMAIN, hub_id),
             manufacturer=MANUFACTURER,
             model=self.spec.name,
         )
 
-        # The category device already names the group, so a lone device shows
-        # just that name; when several share a category they are numbered.
-        # Entities that name themselves (metering) are left untouched.
+        # The device already names the physical unit, so its primary entity has
+        # no name of its own. Entities that name themselves (metering) are kept.
         if not self._provides_own_name:
-            if len(coordinator.keys_for(key.category)) > 1:
-                self._attr_name = str(key.order)
-            else:
-                self._attr_name = None
+            self._attr_name = None
 
     @property
     def available(self) -> bool:
