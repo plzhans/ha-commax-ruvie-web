@@ -26,6 +26,17 @@ CONF_ALLOW_GAS_OPEN: Final = "allow_gas_open"
 
 CONF_ENABLED_CATEGORIES: Final = "enabled_categories"
 
+
+def _category_slug(category: str) -> str:
+    """Convert ``SystemAircon`` to the ``system_aircon`` selector option key."""
+    out: list[str] = []
+    for index, char in enumerate(category):
+        if char.isupper() and index:
+            out.append("_")
+        out.append(char.lower())
+    return "".join(out)
+
+
 # Device categories the user can turn on or off. Everything installed is still
 # discovered; this only decides which categories become entities.
 SELECTABLE_CATEGORIES: Final = (
@@ -51,6 +62,16 @@ DEFAULT_ENABLED_CATEGORIES: Final = (
     "SystemAircon",
     "SmartMetering",
 )
+
+# Home Assistant selector option keys must be lowercase, so the UI stores these
+# slugs; the coordinator maps them back to category names.
+SELECTABLE_CATEGORY_SLUGS: Final = tuple(
+    _category_slug(c) for c in SELECTABLE_CATEGORIES
+)
+DEFAULT_ENABLED_SLUGS: Final = tuple(
+    _category_slug(c) for c in DEFAULT_ENABLED_CATEGORIES
+)
+SLUG_TO_CATEGORY: Final = {_category_slug(c): c for c in SELECTABLE_CATEGORIES}
 
 # --- defaults ----------------------------------------------------------------
 DEFAULT_LOGIN_URL: Final = "https://www.ruvie.co.kr/app/login/ruvie_new.php"

@@ -51,7 +51,7 @@ from .const import (
     CONF_PROXY_PORT,
     CONF_TIMEOUT,
     DEFAULT_DEVICE_PORT,
-    DEFAULT_ENABLED_CATEGORIES,
+    DEFAULT_ENABLED_SLUGS,
     DEFAULT_LOGIN_URL,
     DEFAULT_PROXY_PORT,
     DEFAULT_SCAN_INTERVAL,
@@ -60,7 +60,7 @@ from .const import (
     LOGIN_USER_AGENT,
     MAX_SCAN_INTERVAL,
     MIN_SCAN_INTERVAL,
-    SELECTABLE_CATEGORIES,
+    SELECTABLE_CATEGORY_SLUGS,
 )
 from .coordinator import CommaxRuvieConfigEntry
 
@@ -72,7 +72,7 @@ ADVANCED_SECTION = "advanced"
 
 CATEGORY_SELECTOR = SelectSelector(
     SelectSelectorConfig(
-        options=list(SELECTABLE_CATEGORIES),
+        options=list(SELECTABLE_CATEGORY_SLUGS),
         multiple=True,
         mode=SelectSelectorMode.LIST,
         translation_key="device_category",
@@ -91,7 +91,7 @@ STEP_USER_SCHEMA = vol.Schema(
             TextSelectorConfig(type=TextSelectorType.PASSWORD)
         ),
         vol.Optional(
-            CONF_ENABLED_CATEGORIES, default=list(DEFAULT_ENABLED_CATEGORIES)
+            CONF_ENABLED_CATEGORIES, default=list(DEFAULT_ENABLED_SLUGS)
         ): CATEGORY_SELECTOR,
         vol.Required(ADVANCED_SECTION): section(
             vol.Schema(
@@ -248,7 +248,7 @@ class CommaxRuvieOptionsFlow(OptionsFlow):
                 vol.Optional(
                     CONF_ENABLED_CATEGORIES,
                     default=current.get(
-                        CONF_ENABLED_CATEGORIES, list(DEFAULT_ENABLED_CATEGORIES)
+                        CONF_ENABLED_CATEGORIES, list(DEFAULT_ENABLED_SLUGS)
                     ),
                 ): CATEGORY_SELECTOR,
                 vol.Optional(

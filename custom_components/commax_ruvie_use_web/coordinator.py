@@ -44,7 +44,7 @@ from .const import (
     CONF_SOAP_NS,
     CONF_TIMEOUT,
     DEFAULT_DEVICE_PORT,
-    DEFAULT_ENABLED_CATEGORIES,
+    DEFAULT_ENABLED_SLUGS,
     DEFAULT_LANG_CODE,
     DEFAULT_LOGIN_URL,
     DEFAULT_OS_CODE,
@@ -54,6 +54,7 @@ from .const import (
     DEFAULT_TIMEOUT,
     DOMAIN,
     LOGIN_USER_AGENT,
+    SLUG_TO_CATEGORY,
     SOAP_USER_AGENT,
 )
 
@@ -110,9 +111,12 @@ class CommaxRuvieCoordinator(DataUpdateCoordinator[dict[DeviceKey, ItemResult]])
         self.discovery = Discovery()
         self.allow_door_open = bool(options.get(CONF_ALLOW_DOOR_OPEN, False))
         self.allow_gas_open = bool(options.get(CONF_ALLOW_GAS_OPEN, False))
-        self.enabled_categories = set(
-            options.get(CONF_ENABLED_CATEGORIES, DEFAULT_ENABLED_CATEGORIES)
-        )
+        # Stored values are lowercase selector slugs; map them to category
+        # names, tolerating a category name that slips through unchanged.
+        self.enabled_categories = {
+            SLUG_TO_CATEGORY.get(value, value)
+            for value in options.get(CONF_ENABLED_CATEGORIES, DEFAULT_ENABLED_SLUGS)
+        }
 
     async def _async_setup(self) -> None:
         """Log in and enumerate the installed devices once, before first refresh."""

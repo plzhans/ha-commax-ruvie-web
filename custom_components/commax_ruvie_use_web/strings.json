@@ -156,17 +156,17 @@
   "selector": {
     "device_category": {
       "options": {
-        "Light": "Lights",
-        "BundleLight": "All-lights control",
-        "Boiler": "Boiler",
-        "Fcu": "FCU",
-        "SystemAircon": "System air conditioner",
-        "FanSystem": "Ventilation",
-        "Curtain": "Curtains",
-        "Outlet": "Outlets",
-        "GasValve": "Gas valve",
-        "DoorLock": "Door lock",
-        "SmartMetering": "Metering"
+        "light": "Lights",
+        "bundle_light": "All-lights control",
+        "boiler": "Boiler",
+        "fcu": "FCU",
+        "system_aircon": "System air conditioner",
+        "fan_system": "Ventilation",
+        "curtain": "Curtains",
+        "outlet": "Outlets",
+        "gas_valve": "Gas valve",
+        "door_lock": "Door lock",
+        "smart_metering": "Metering"
       }
     }
   },

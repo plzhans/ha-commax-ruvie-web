@@ -14,7 +14,7 @@ from custom_components.commax_ruvie_use_web.categories import DeviceKey, Discove
 from custom_components.commax_ruvie_use_web.const import (
     CONF_ENABLED_CATEGORIES,
     DOMAIN,
-    SELECTABLE_CATEGORIES,
+    SELECTABLE_CATEGORY_SLUGS,
 )
 
 pytest_plugins = ("pytest_homeassistant_custom_component",)
@@ -91,7 +91,7 @@ def config_entry() -> MockConfigEntry:
             CONF_PASSWORD: "secret",
             # Tests exercise every platform, so enable all categories rather
             # than only the default set.
-            CONF_ENABLED_CATEGORIES: list(SELECTABLE_CATEGORIES),
+            CONF_ENABLED_CATEGORIES: list(SELECTABLE_CATEGORY_SLUGS),
         },
     )
 
