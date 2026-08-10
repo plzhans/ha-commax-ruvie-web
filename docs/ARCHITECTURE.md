@@ -108,12 +108,11 @@ CI는 lint·타입·테스트에 더해 hassfest와 HACS 액션 검증을 돌린
 
 ## 배포
 
-GitHub Release를 발행하면 `.github/workflows/release.yml`이 동작한다.
+GitHub Release를 발행하면 `.github/workflows/release-please.yml`의 package 잡이 동작한다.
 
-1. `ci.yml`을 재사용해 lint·타입·테스트·hassfest·HACS 검증을 통과시킨다
-2. 태그(`v0.2.0`)에서 버전을 뽑아 `manifest.json`에 기록한다
-3. `custom_components/commax_ruvie_use_web/`의 **내용물**을 `commax_ruvie_use_web.zip`으로 묶는다
-4. 같은 릴리스에 자산으로 첨부한다
+1. 릴리스 PR을 머지하면 태그·GitHub Release가 만들어진다 (버전은 manifest.json에 이미 기록됨)
+2. 같은 실행에서 `custom_components/commax_ruvie_use_web/` **내용물**을 `commax_ruvie_use_web.zip`으로 묶어
+3. 릴리스에 자산으로 첨부한다
 
 `hacs.json`의 `zip_release: true`, `filename: commax_ruvie_use_web.zip` 때문에 HACS는 저장소
 트리가 아니라 이 자산을 내려받는다. 그래서 zip 루트에 `manifest.json`이 있어야 한다.

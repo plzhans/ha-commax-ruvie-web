@@ -10,8 +10,7 @@
           "type": "json",
           "path": "custom_components/commax_ruvie_use_web/manifest.json",
           "jsonpath": "$.version"
-        },
-        "pyproject.toml"
+        }
       ]
     }
   }
