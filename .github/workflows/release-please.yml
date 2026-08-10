@@ -1,0 +1,23 @@
+name: Release Please
+
+# Watches commits on main. When there are releasable changes (feat:/fix: ...),
+# it opens or updates a release PR that bumps the version across manifest.json
+# and pyproject.toml and writes the changelog. Merging that PR tags the commit
+# and publishes a GitHub Release, which in turn triggers release.yml to build
+# and attach the zip.
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: googleapis/release-please-action@v4
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json

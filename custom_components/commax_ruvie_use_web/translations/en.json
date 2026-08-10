@@ -1,0 +1,217 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to Commax Ruvie",
+        "description": "Sign in with the account you use in the Ruvie mobile app. Device ID and token are optional and only needed if your account rejects unknown devices.",
+        "data": {
+          "username": "User ID",
+          "password": "Password",
+          "proxy_auth": "Relay proxy credential",
+          "enabled_categories": "Device types to control"
+        },
+        "data_description": {
+          "proxy_auth": "Usually required. Enter the proxy credential as user:password. Leave empty only if your proxy does not challenge.",
+          "enabled_categories": "Only the selected types become entities. Turn on the rest when you want to control them."
+        },
+        "sections": {
+          "advanced": {
+            "name": "Advanced",
+            "description": "Leave these alone unless setup fails without them.",
+            "data": {
+              "device_id": "Device ID",
+              "device_token": "Device token",
+              "login_url": "Login endpoint"
+            }
+          }
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-authenticate Commax Ruvie",
+        "description": "The Ruvie server rejected the stored credentials for {username}.",
+        "data": {
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not reach the Ruvie login server.",
+      "invalid_auth": "The Ruvie server rejected these credentials.",
+      "no_home_id": "The login succeeded but returned no home identifier.",
+      "unknown": "Unexpected error.",
+      "invalid_proxy_auth": "The relay proxy rejected that credential (HTTP 407). Check the relay proxy credential."
+    },
+    "abort": {
+      "already_configured": "This wall-pad is already configured.",
+      "reauth_successful": "Re-authentication was successful."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Commax Ruvie options",
+        "description": "The relay ports rarely need changing. Remote door and gas-valve opening are off by default because they cross a physical security boundary.",
+        "data": {
+          "scan_interval": "Polling interval",
+          "timeout": "Request timeout (seconds)",
+          "proxy_port": "Relay proxy port",
+          "device_port": "Wall-pad port",
+          "proxy_auth": "Relay proxy credential",
+          "allow_door_open": "Allow remote door opening",
+          "allow_gas_open": "Allow remote gas-valve opening",
+          "enabled_categories": "Device types to control"
+        },
+        "data_description": {
+          "scan_interval": "The hourly default keeps request volume off Commax's servers. Lower it if you want wall-side changes to show up sooner — commands from Home Assistant apply immediately either way. The extra requests a short interval generates, and any rate limiting or blocking that follows, are your responsibility.",
+          "proxy_auth": "Optional. Either user:password or a full \"Basic ...\" header value."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "water": {
+        "name": "Water"
+      },
+      "gas": {
+        "name": "Gas"
+      },
+      "electricity": {
+        "name": "Electricity"
+      },
+      "hot_water": {
+        "name": "Hot water"
+      },
+      "heating": {
+        "name": "Heating"
+      },
+      "power_now": {
+        "name": "Power now"
+      }
+    }
+  },
+  "exceptions": {
+    "command_failed": {
+      "message": "The wall-pad rejected the command for {device}: {error}"
+    },
+    "door_open_disabled": {
+      "message": "Remote door opening is disabled. Enable it in the Commax Ruvie integration options first."
+    },
+    "gas_open_disabled": {
+      "message": "Remote gas-valve opening is disabled. Enable it in the Commax Ruvie integration options first."
+    },
+    "feature_unsupported": {
+      "message": "This device does not report {feature}."
+    },
+    "entry_not_found": {
+      "message": "No Commax Ruvie config entry with ID {entry_id}."
+    },
+    "entry_not_loaded": {
+      "message": "The Commax Ruvie config entry {entry_id} is not loaded."
+    },
+    "soap_call_failed": {
+      "message": "The SOAP call failed: {error}"
+    },
+    "relogin_failed": {
+      "message": "Re-login failed: {error}"
+    },
+    "proxy_auth_required": {
+      "message": "The Ruvie login succeeded, but the relay proxy refused the request (HTTP 407) because it wants a credential of its own. Enter it under \"Relay proxy credential\" in this integration's options. Your Ruvie password is not the problem and re-entering it will not help."
+    }
+  },
+  "services": {
+    "soap_call": {
+      "name": "SOAP call",
+      "description": "Calls an arbitrary wall-pad SOAP method and returns the parsed response.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Wall-pad",
+          "description": "The Commax Ruvie config entry to send the call to."
+        },
+        "method": {
+          "name": "Method",
+          "description": "SOAP method name, for example getLightItem or setLight."
+        },
+        "order": {
+          "name": "Order",
+          "description": "1-based device index sent as the order element."
+        },
+        "fields": {
+          "name": "Elements",
+          "description": "Additional XML elements to send, as element name to value pairs."
+        }
+      }
+    },
+    "relogin": {
+      "name": "Re-login",
+      "description": "Forces a fresh login so the relay proxy and wall-pad addresses are refreshed.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Wall-pad",
+          "description": "The Commax Ruvie config entry to refresh."
+        }
+      }
+    }
+  },
+  "selector": {
+    "device_category": {
+      "options": {
+        "Light": "Lights",
+        "BundleLight": "All-lights control",
+        "Boiler": "Boiler",
+        "Fcu": "FCU",
+        "SystemAircon": "System air conditioner",
+        "FanSystem": "Ventilation",
+        "Curtain": "Curtains",
+        "Outlet": "Outlets",
+        "GasValve": "Gas valve",
+        "DoorLock": "Door lock",
+        "SmartMetering": "Metering"
+      }
+    }
+  },
+  "device": {
+    "light": {
+      "name": "Light"
+    },
+    "bundle_light": {
+      "name": "All lights"
+    },
+    "boiler": {
+      "name": "Boiler"
+    },
+    "fcu": {
+      "name": "FCU"
+    },
+    "system_aircon": {
+      "name": "Air conditioner"
+    },
+    "fan_system": {
+      "name": "Ventilation"
+    },
+    "curtain": {
+      "name": "Curtain"
+    },
+    "outlet": {
+      "name": "Outlet"
+    },
+    "gas_valve": {
+      "name": "Gas valve"
+    },
+    "door_lock": {
+      "name": "Door lock"
+    },
+    "smart_metering": {
+      "name": "Metering"
+    },
+    "ready_power_shout_off_switch": {
+      "name": "Standby power cutoff"
+    },
+    "room_auto": {
+      "name": "Room automation"
+    },
+    "rf": {
+      "name": "RF module"
+    }
+  }
+}

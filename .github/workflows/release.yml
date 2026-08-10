@@ -1,0 +1,61 @@
+name: Release
+
+# Publishing a GitHub Release is the trigger. The tag becomes the version, and
+# the packaged integration is attached to that same release as commax_ruvie_use_web.zip
+# — which is what HACS downloads (see `zip_release` in hacs.json).
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+env:
+  DOMAIN: commax_ruvie_use_web
+
+jobs:
+  # A release must not ship code that fails the normal checks.
+  verify:
+    uses: ./.github/workflows/ci.yml
+
+  package:
+    name: Package and attach to the release
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read the version from the tag
+        id: version
+        run: |
+          tag='${{ github.event.release.tag_name }}'
+          version="${tag#v}"
+          if ! printf '%s' "$version" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+([.+-].+)?$'; then
+            echo "::error::Tag '$tag' is not a semantic version. Use v1.2.3."
+            exit 1
+          fi
+          echo "version=$version" >>"$GITHUB_OUTPUT"
+          echo "Releasing $version"
+
+      - name: Stamp the version into manifest.json
+        run: |
+          manifest="custom_components/${DOMAIN}/manifest.json"
+          jq --arg v '${{ steps.version.outputs.version }}' '.version = $v' \
+            "$manifest" >manifest.tmp
+          mv manifest.tmp "$manifest"
+          jq -r '"manifest version -> \(.version)"' "$manifest"
+
+      - name: Build the zip
+        # HACS extracts the archive straight into custom_components/<domain>/,
+        # so manifest.json must sit at the root of the zip.
+        run: |
+          cd "custom_components/${DOMAIN}"
+          zip -r -q "${GITHUB_WORKSPACE}/${DOMAIN}.zip" . \
+            -x '*.pyc' -x '__pycache__/*' -x '*/__pycache__/*'
+          cd "${GITHUB_WORKSPACE}"
+          unzip -l "${DOMAIN}.zip"
+
+      - name: Attach the zip to the release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ env.DOMAIN }}.zip

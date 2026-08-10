@@ -1,0 +1,217 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "코맥스 루비에 연결",
+        "description": "루비에 모바일 앱에서 사용하는 계정으로 로그인하세요. 기기 ID와 토큰은 선택 사항이며, 계정이 미등록 기기를 거부할 때만 필요합니다.",
+        "data": {
+          "username": "아이디",
+          "password": "비밀번호",
+          "proxy_auth": "프록시 인증 정보",
+          "enabled_categories": "제어할 기기 종류"
+        },
+        "data_description": {
+          "proxy_auth": "대부분 필요합니다. 프록시가 요구하는 인증 정보를 아이디:비밀번호 형식으로 입력하세요. 프록시가 인증을 요구하지 않을 때만 비워 두세요.",
+          "enabled_categories": "선택한 종류만 엔티티로 만들어집니다. 나머지는 제어하고 싶을 때 켜세요."
+        },
+        "sections": {
+          "advanced": {
+            "name": "고급",
+            "description": "이 값 없이 설정이 실패할 때만 건드리세요.",
+            "data": {
+              "device_id": "기기 ID",
+              "device_token": "기기 토큰",
+              "login_url": "로그인 주소"
+            }
+          }
+        }
+      },
+      "reauth_confirm": {
+        "title": "코맥스 루비에 재인증",
+        "description": "루비에 서버가 {username} 계정의 저장된 인증 정보를 거부했습니다.",
+        "data": {
+          "password": "비밀번호"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "루비에 로그인 서버에 연결할 수 없습니다.",
+      "invalid_auth": "루비에 서버가 인증 정보를 거부했습니다.",
+      "no_home_id": "로그인은 성공했지만 세대 식별자를 받지 못했습니다.",
+      "unknown": "알 수 없는 오류입니다.",
+      "invalid_proxy_auth": "프록시가 인증 정보를 거부했습니다(HTTP 407). 프록시 인증 정보를 확인하세요."
+    },
+    "abort": {
+      "already_configured": "이미 등록된 월패드입니다.",
+      "reauth_successful": "재인증이 완료되었습니다."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "코맥스 루비에 옵션",
+        "description": "포트는 대부분 변경할 필요가 없습니다. 현관문·가스밸브 원격 열기는 물리적 보안 경계를 넘기 때문에 기본적으로 꺼져 있습니다.",
+        "data": {
+          "scan_interval": "조회 주기",
+          "timeout": "요청 제한 시간(초)",
+          "proxy_port": "프록시 포트",
+          "device_port": "월패드 포트",
+          "proxy_auth": "프록시 인증 정보",
+          "allow_door_open": "현관문 원격 열기 허용",
+          "allow_gas_open": "가스밸브 원격 열기 허용",
+          "enabled_categories": "제어할 기기 종류"
+        },
+        "data_description": {
+          "scan_interval": "기본 1시간은 코맥스 서버에 부하를 주지 않기 위한 값입니다. 월패드에서 직접 조작한 내용이 더 빨리 반영되기를 원하면 줄이세요. 홈어시스턴트에서 내리는 명령은 어느 쪽이든 즉시 전달됩니다. 주기를 짧게 해서 늘어나는 요청량과 그로 인한 접속 제한이나 차단은 사용자 책임입니다.",
+          "proxy_auth": "선택 사항. 아이디:비밀번호 형식 또는 전체 \"Basic ...\" 헤더 값."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "water": {
+        "name": "수도"
+      },
+      "gas": {
+        "name": "가스"
+      },
+      "electricity": {
+        "name": "전기"
+      },
+      "hot_water": {
+        "name": "온수"
+      },
+      "heating": {
+        "name": "난방"
+      },
+      "power_now": {
+        "name": "현재 소비전력"
+      }
+    }
+  },
+  "exceptions": {
+    "command_failed": {
+      "message": "월패드가 {device} 명령을 거부했습니다: {error}"
+    },
+    "door_open_disabled": {
+      "message": "현관문 원격 열기가 비활성화되어 있습니다. 코맥스 루비에 통합 옵션에서 먼저 허용하세요."
+    },
+    "gas_open_disabled": {
+      "message": "가스밸브 원격 열기가 비활성화되어 있습니다. 코맥스 루비에 통합 옵션에서 먼저 허용하세요."
+    },
+    "feature_unsupported": {
+      "message": "이 기기는 {feature} 값을 제공하지 않습니다."
+    },
+    "entry_not_found": {
+      "message": "ID가 {entry_id}인 코맥스 루비에 항목이 없습니다."
+    },
+    "entry_not_loaded": {
+      "message": "코맥스 루비에 항목 {entry_id}이(가) 로드되지 않았습니다."
+    },
+    "soap_call_failed": {
+      "message": "SOAP 호출이 실패했습니다: {error}"
+    },
+    "relogin_failed": {
+      "message": "재로그인이 실패했습니다: {error}"
+    },
+    "proxy_auth_required": {
+      "message": "루비에 로그인은 성공했지만, 프록시가 자체 인증 정보를 요구하며 요청을 거부했습니다(HTTP 407). 이 통합의 구성 화면에서 \"프록시 인증 정보\"에 값을 입력하세요. 루비에 비밀번호 문제가 아니므로 다시 입력해도 해결되지 않습니다."
+    }
+  },
+  "services": {
+    "soap_call": {
+      "name": "SOAP 호출",
+      "description": "월패드의 임의 SOAP 메서드를 호출하고 파싱된 응답을 반환합니다.",
+      "fields": {
+        "config_entry_id": {
+          "name": "월패드",
+          "description": "호출을 보낼 코맥스 루비에 항목입니다."
+        },
+        "method": {
+          "name": "메서드",
+          "description": "SOAP 메서드 이름. 예: getLightItem, setLight."
+        },
+        "order": {
+          "name": "순번",
+          "description": "order 요소로 전달할 1부터 시작하는 기기 번호입니다."
+        },
+        "fields": {
+          "name": "요소",
+          "description": "추가로 보낼 XML 요소를 요소명:값 형태로 지정합니다."
+        }
+      }
+    },
+    "relogin": {
+      "name": "재로그인",
+      "description": "다시 로그인하여 프록시와 월패드 주소를 갱신합니다.",
+      "fields": {
+        "config_entry_id": {
+          "name": "월패드",
+          "description": "갱신할 코맥스 루비에 항목입니다."
+        }
+      }
+    }
+  },
+  "selector": {
+    "device_category": {
+      "options": {
+        "Light": "전등",
+        "BundleLight": "일괄조명",
+        "Boiler": "난방(보일러)",
+        "Fcu": "FCU 냉난방기",
+        "SystemAircon": "시스템에어컨",
+        "FanSystem": "환기",
+        "Curtain": "커튼",
+        "Outlet": "콘센트",
+        "GasValve": "가스밸브",
+        "DoorLock": "도어락",
+        "SmartMetering": "검침"
+      }
+    }
+  },
+  "device": {
+    "light": {
+      "name": "조명"
+    },
+    "bundle_light": {
+      "name": "일괄조명"
+    },
+    "boiler": {
+      "name": "보일러"
+    },
+    "fcu": {
+      "name": "FCU"
+    },
+    "system_aircon": {
+      "name": "시스템에어컨"
+    },
+    "fan_system": {
+      "name": "환기"
+    },
+    "curtain": {
+      "name": "커튼"
+    },
+    "outlet": {
+      "name": "콘센트"
+    },
+    "gas_valve": {
+      "name": "가스밸브"
+    },
+    "door_lock": {
+      "name": "도어락"
+    },
+    "smart_metering": {
+      "name": "검침"
+    },
+    "ready_power_shout_off_switch": {
+      "name": "대기전력차단"
+    },
+    "room_auto": {
+      "name": "방 자동화"
+    },
+    "rf": {
+      "name": "RF 모듈"
+    }
+  }
+}

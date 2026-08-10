@@ -1,0 +1,85 @@
+[project]
+name = "ha-commax-ruvie-web"
+version = "0.1.0" # x-release-please-version
+description = "Home Assistant custom integration for COMMAX Ruvie wall-pads"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "plzhans" }]
+requires-python = ">=3.14.2"
+
+# The integration ships no runtime dependency of its own beyond what Home
+# Assistant already provides; `defusedxml` is declared in manifest.json so
+# Home Assistant installs it at setup time.
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "homeassistant>=2026.3",
+    "pytest>=8.3",
+    "pytest-asyncio>=0.24",
+    "pytest-cov>=6.0",
+    "pytest-homeassistant-custom-component>=0.13.200",
+    "defusedxml>=0.7.1",
+    "ruff>=0.9",
+    "mypy>=1.14",
+]
+
+# Not installed by `uv sync`. Adds the Home Assistant web UI so the integration
+# can be driven by hand against scripts/fake_wallpad.py — see docs/ARCHITECTURE.md.
+demo = ["home-assistant-frontend==20260729.6"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py314"
+line-length = 88
+src = ["custom_components", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "A",   # builtin shadowing
+    "B",   # bugbear
+    "C4",  # comprehensions
+    "D",   # pydocstyle - Home Assistant requires docstrings
+    "E",   # pycodestyle errors
+    "F",   # pyflakes
+    "I",   # import sorting
+    "N",   # naming
+    "PGH", # blanket noqa / type-ignore
+    "RUF",
+    "SIM",
+    "UP",  # pyupgrade
+    "W",
+]
+ignore = [
+    "D203",  # conflicts with D211
+    "D213",  # conflicts with D212
+    # Home Assistant's documented pattern is to declare entity defaults as
+    # `_attr_*` class attributes, which the base classes copy per instance.
+    "RUF012",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["D100", "D103"]
+
+[tool.ruff.lint.isort]
+force-sort-within-sections = true
+known-first-party = ["custom_components"]
+
+[tool.mypy]
+python_version = "3.14"
+strict = false
+warn_unused_ignores = true
+warn_redundant_casts = true
+disallow_untyped_defs = true
+packages = ["custom_components.commax_ruvie_use_web"]
+
+[[tool.mypy.overrides]]
+module = "defusedxml.*"
+ignore_missing_imports = true

@@ -1,0 +1,100 @@
+"""Base entity shared by every Commax Ruvie platform."""
+
+from __future__ import annotations
+
+from typing import Any
+
+from homeassistant.helpers.device_registry import DeviceInfo
+from homeassistant.helpers.update_coordinator import CoordinatorEntity
+
+from .api.model import as_bool, enum_suffix, pick
+from .categories import CATEGORY_BY_NAME, CategorySpec, DeviceKey
+from .const import DOMAIN, MANUFACTURER
+from .coordinator import CommaxRuvieCoordinator
+
+
+class CommaxRuvieEntity(CoordinatorEntity[CommaxRuvieCoordinator]):
+    """An entity backed by one ``category``/``order`` pair on the wall-pad."""
+
+    _attr_has_entity_name = True
+
+    #: Subclasses that name themselves (via ``translation_key``) set this so the
+    #: base does not overwrite it with the order-based name.
+    _provides_own_name: bool = False
+
+    def __init__(self, coordinator: CommaxRuvieCoordinator, key: DeviceKey) -> None:
+        """Bind the entity to a discovered device."""
+        super().__init__(coordinator)
+        self.key = key
+        self.spec: CategorySpec = CATEGORY_BY_NAME[key.category]
+
+        entry = coordinator.config_entry
+        hub_id = str(entry.unique_id)
+        self._attr_unique_id = f"{hub_id}_{key.category}_{key.order}"
+
+        # One Home Assistant device per category (조명 / 보일러 / 검침 ...), all
+        # hanging off the wall-pad hub via `via_device`. This lets the user
+        # disable a whole category -- or a single entity inside it -- when part
+        # of the installation does not work.
+        self._attr_device_info = DeviceInfo(
+            identifiers={(DOMAIN, f"{hub_id}:{key.category}")},
+            translation_key=_translation_key(key.category),
+            via_device=(DOMAIN, hub_id),
+            manufacturer=MANUFACTURER,
+            model=self.spec.name,
+        )
+
+        # The category device already names the group, so a lone device shows
+        # just that name; when several share a category they are numbered.
+        # Entities that name themselves (metering) are left untouched.
+        if not self._provides_own_name:
+            if len(coordinator.keys_for(key.category)) > 1:
+                self._attr_name = str(key.order)
+            else:
+                self._attr_name = None
+
+    @property
+    def available(self) -> bool:
+        """Report unavailable while the wall-pad stops answering for this device."""
+        return super().available and self.coordinator.item(self.key) is not None
+
+    @property
+    def values(self) -> dict[str, str]:
+        """Last payload values for this device."""
+        return self.coordinator.values(self.key)
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any]:
+        """Expose the raw wall-pad payload for troubleshooting and templates."""
+        return {"raw": self.values}
+
+    # -- convenience --------------------------------------------------------
+    def value(self, *candidates: str) -> str | None:
+        """Read the first matching element from the last payload."""
+        return pick(self.values, *candidates)
+
+    def state_token(self) -> str | None:
+        """Return the enum suffix of this category's primary state element."""
+        return enum_suffix(self.value(*self.spec.state_keys))
+
+    def power_state(self) -> bool | None:
+        """Interpret the primary state element as on/off.
+
+        Deliberately not named ``is_on``: several platforms define that as a
+        property and would shadow this helper.
+        """
+        return as_bool(self.value(*self.spec.state_keys))
+
+    async def async_send(self, fields: dict[str, Any], *, force: bool = False) -> None:
+        """Write ``fields`` to this device."""
+        await self.coordinator.async_send(self.key, fields, force=force)
+
+
+def _translation_key(category: str) -> str:
+    """Convert ``SystemAircon`` to the snake_case translation key ``system_aircon``."""
+    out: list[str] = []
+    for index, char in enumerate(category):
+        if char.isupper() and index:
+            out.append("_")
+        out.append(char.lower())
+    return "".join(out)

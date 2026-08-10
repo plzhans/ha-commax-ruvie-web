@@ -1,0 +1,13 @@
+{
+  "domain": "commax_ruvie_use_web",
+  "name": "Commax Ruvie (Web)",
+  "codeowners": ["@plzhans"],
+  "config_flow": true,
+  "documentation": "https://github.com/plzhans/ha-commax-ruvie-web",
+  "integration_type": "hub",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/plzhans/ha-commax-ruvie-web/issues",
+  "loggers": ["custom_components.commax_ruvie_use_web"],
+  "requirements": ["defusedxml>=0.7.1"],
+  "version": "0.1.0"
+}

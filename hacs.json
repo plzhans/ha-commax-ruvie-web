@@ -1,0 +1,8 @@
+{
+  "name": "Commax Ruvie (Web)",
+  "content_in_root": false,
+  "render_readme": true,
+  "homeassistant": "2026.3.0",
+  "zip_release": true,
+  "filename": "commax_ruvie_use_web.zip"
+}

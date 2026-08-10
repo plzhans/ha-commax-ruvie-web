@@ -1,0 +1,33 @@
+soap_call:
+  fields:
+    config_entry_id:
+      required: true
+      selector:
+        config_entry:
+          integration: commax_ruvie_use_web
+    method:
+      required: true
+      example: getLightItem
+      selector:
+        text:
+    order:
+      required: false
+      example: 1
+      selector:
+        number:
+          min: 0
+          max: 64
+          mode: box
+    fields:
+      required: false
+      example: '{"lightPower": "lightPower-On"}'
+      selector:
+        object:
+
+relogin:
+  fields:
+    config_entry_id:
+      required: true
+      selector:
+        config_entry:
+          integration: commax_ruvie_use_web
