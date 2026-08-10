@@ -1,10 +1,10 @@
 # 코맥스 루비에 (Commax Ruvie Web)
 
-*한국어 · [English](README.en.md)*
+*한국어 · [English](https://github.com/plzhans/ha-commax-ruvie-web/blob/main/README.en.md)*
 
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/hacs/integration)
 [![Release](https://img.shields.io/github/v/release/plzhans/ha-commax-ruvie-web)](https://github.com/plzhans/ha-commax-ruvie-web/releases)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/plzhans/ha-commax-ruvie-web/blob/main/LICENSE)
 
 코맥스 루비에 월패드를 홈어시스턴트에 연결하는 통합입니다. 월패드로 하던 조명, 난방,
 환기, 커튼 조작을 홈어시스턴트 대시보드와 자동화, 음성 비서로 할 수 있습니다.
@@ -21,34 +21,16 @@ RS-485 컨버터나 브릿지 허브(EW11 등)를 월패드의 통신선에 연�
 
 ## 연결 구조
 
-우리 집 월패드는 인터넷에서 직접 찾아갈 수 없습니다. 그래서 먼저 루비에 서버에
-로그인해 접속 정보를 받고, 이후 조회와 제어가 모두 그 서버를 거쳐 전달됩니다.
+우리 집 월패드는 인터넷에서 직접 찾아갈 수 없습니다. 그래서 홈어시스턴트가 먼저
+루비에 서버에 로그인해 접속 정보를 받고, 이후 조회와 제어가 모두 그 서버를 거쳐
+전달됩니다.
 
-```mermaid
-sequenceDiagram
-    participant HA as 홈어시스턴트
-    participant Ruvie as 루비에 서버
-    participant Pad as 우리 집 월패드
-
-    Note over HA,Ruvie: 처음 연결할 때 (한 번)
-    HA->>Ruvie: 아이디 / 비밀번호로 로그인
-    Ruvie-->>HA: 우리 집 월패드 접속 정보
-
-    Note over HA,Pad: 상태 확인 (조회 주기마다)
-    HA->>Ruvie: 거실 조명 상태는?
-    Ruvie->>Pad: 전달
-    Pad-->>Ruvie: 꺼져 있음
-    Ruvie-->>HA: 꺼져 있음
-
-    Note over HA,Pad: 제어 (버튼을 눌렀을 때)
-    HA->>Ruvie: 거실 조명 켜기
-    Ruvie->>Pad: 전달
-    Pad-->>Ruvie: 켰음
-    Ruvie-->>HA: 켰음
-```
+- **처음 연결** — 아이디·비밀번호로 로그인하고 우리 집 월패드 접속 정보를 받습니다.
+- **상태 확인** — 조회 주기마다 루비에 서버를 통해 각 기기 상태를 물어봅니다.
+- **제어** — 버튼을 누르면 루비에 서버를 통해 월패드로 명령이 전달됩니다.
 
 월패드는 상태가 바뀌어도 먼저 알려주지 않습니다. 그래서 홈어시스턴트가 주기적으로
-물어보는 방식이고, 이 간격이 [조회 주기](#조회-주기)입니다.
+물어보는 방식이고, 이 간격이 아래 **설정 → 조회 주기**입니다.
 
 ## 지원 기기
 
@@ -64,8 +46,8 @@ sequenceDiagram
 | 환기 | 켜기 / 끄기, 풍량 3단계 |
 | 커튼 | 열기 / 닫기 / 정지 |
 | 콘센트 | 켜기 / 끄기 |
-| 도어락 | 잠그기 (열기는 [안전](#안전) 참고) |
-| 가스밸브 | 잠그기 (열기는 [안전](#안전) 참고) |
+| 도어락 | 잠그기 (열기는 **안전** 참고) |
+| 가스밸브 | 잠그기 (열기는 **안전** 참고) |
 | 검침 | 수도 · 가스 · 전기 · 난방 사용량 |
 
 ## 준비물
@@ -108,8 +90,8 @@ FCU·시스템에어컨·검침이 켜져 있고, 나머지(환기·커튼·콘�
 | --- | --- | --- |
 | 조회 주기 | 1시간 | 월패드 상태를 확인하는 간격 (15초 ~ 1시간) |
 | 요청 제한 시간 | 15초 | 응답을 기다리는 시간 |
-| 현관문 원격 열기 허용 | 꺼짐 | [안전](#안전) 참고 |
-| 가스밸브 원격 열기 허용 | 꺼짐 | [안전](#안전) 참고 |
+| 현관문 원격 열기 허용 | 꺼짐 | **안전** 참고 |
+| 가스밸브 원격 열기 허용 | 꺼짐 | **안전** 참고 |
 | 제어할 기기 종류 | 6종 | 엔티티로 만들 기기 종류 선택 |
 | 프록시 포트 | 30128 | 바꾸지 마세요 |
 | 월패드 포트 | 29700 | 바꾸지 마세요 |
@@ -178,7 +160,7 @@ FCU·시스템에어컨·검침이 켜져 있고, 나머지(환기·커튼·콘�
 
 ## 기여
 
-구조와 프로토콜 설명은 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)에 있습니다.
+구조와 프로토콜 설명은 [docs/ARCHITECTURE.md](https://github.com/plzhans/ha-commax-ruvie-web/blob/main/docs/ARCHITECTURE.md)에 있습니다.
 
 ## 크레딧
 
@@ -186,4 +168,4 @@ FCU·시스템에어컨·검침이 켜져 있고, 나머지(환기·커튼·콘�
 
 ## 라이선스
 
-MIT — [LICENSE](LICENSE) 참고.
+MIT — [LICENSE](https://github.com/plzhans/ha-commax-ruvie-web/blob/main/LICENSE) 참고.

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3D8BE8"/>
+      <stop offset="1" stop-color="#16457E"/>
+    </linearGradient>
+    <linearGradient id="cloud" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#E4EEFB"/>
+    </linearGradient>
+  </defs>
+
+  <!-- panel (full-bleed so the exported PNG needs no trimming) -->
+  <rect x="0" y="0" width="256" height="256" rx="56" fill="url(#bg)"/>
+
+  <!-- cloud (web / remote) -->
+  <g fill="url(#cloud)">
+    <circle cx="128" cy="132" r="46"/>
+    <circle cx="90"  cy="150" r="30"/>
+    <circle cx="166" cy="150" r="32"/>
+    <rect x="80" y="150" width="96" height="36" rx="18"/>
+  </g>
+
+  <!-- power / control symbol, knocked out in the panel color -->
+  <g fill="none" stroke="#1A4E86" stroke-width="12" stroke-linecap="round">
+    <path d="M104 128 a30 30 0 1 0 48 0"/>
+    <line x1="128" y1="98" x2="128" y2="140"/>
+  </g>
+</svg>

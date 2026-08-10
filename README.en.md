@@ -1,10 +1,10 @@
 # Commax Ruvie (Web)
 
-*[한국어](README.md) · English*
+*[한국어](https://github.com/plzhans/ha-commax-ruvie-web/blob/main/README.md) · English*
 
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/hacs/integration)
 [![Release](https://img.shields.io/github/v/release/plzhans/ha-commax-ruvie-web)](https://github.com/plzhans/ha-commax-ruvie-web/releases)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/plzhans/ha-commax-ruvie-web/blob/main/LICENSE)
 
 Connects a COMMAX Ruvie wall-pad to Home Assistant. Everything you do at the
 wall-pad — lights, heating, ventilation, curtains — becomes available on your
@@ -50,7 +50,7 @@ sequenceDiagram
 ```
 
 The wall-pad never announces changes on its own, so Home Assistant asks at a
-fixed rhythm. That rhythm is the [polling interval](#polling-interval).
+fixed rhythm. That rhythm is the **polling interval**.
 
 ## Supported devices
 
@@ -67,8 +67,8 @@ devices you actually have will appear.
 | Ventilation | On / off, three fan speeds |
 | Curtains | Open / close / stop |
 | Outlets | On / off |
-| Door lock | Lock (opening: see [Safety](#safety)) |
-| Gas valve | Close (opening: see [Safety](#safety)) |
+| Door lock | Lock (opening: see **Safety**) |
+| Gas valve | Close (opening: see **Safety**) |
 | Meters | Water · gas · electricity · heating |
 
 ## What you need
@@ -112,8 +112,8 @@ Use the **Configure** button on the integration page.
 | --- | --- | --- |
 | Polling interval | 1 hour | How often the wall-pad is checked (15 s – 1 hour) |
 | Request timeout | 15 s | How long to wait for a reply |
-| Allow remote door opening | off | See [Safety](#safety) |
-| Allow remote gas-valve opening | off | See [Safety](#safety) |
+| Allow remote door opening | off | See **Safety** |
+| Allow remote gas-valve opening | off | See **Safety** |
 | Device types to control | 6 types | Which device types become entities |
 | Proxy port | 30128 | Leave as is |
 | Wall-pad port | 29700 | Leave as is |
@@ -183,7 +183,7 @@ When your public IP changes, the wall-pad address changes with it. Run
 ## Contributing
 
 The architecture and protocol notes are in
-[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+[docs/ARCHITECTURE.md](https://github.com/plzhans/ha-commax-ruvie-web/blob/main/docs/ARCHITECTURE.md).
 
 ## Credits
 
@@ -191,4 +191,4 @@ Not affiliated with or endorsed by COMMAX.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT — see [LICENSE](https://github.com/plzhans/ha-commax-ruvie-web/blob/main/LICENSE).
