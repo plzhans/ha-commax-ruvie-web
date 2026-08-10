@@ -26,31 +26,15 @@ Your wall-pad cannot be reached directly from the internet. Home Assistant signs
 in to the Ruvie server first, and from then on both status checks and commands
 travel through that server.
 
-```mermaid
-sequenceDiagram
-    participant HA as Home Assistant
-    participant Ruvie as Ruvie server
-    participant Pad as Your wall-pad
-
-    Note over HA,Ruvie: On first connection (once)
-    HA->>Ruvie: sign in with ID / password
-    Ruvie-->>HA: how to reach your wall-pad
-
-    Note over HA,Pad: Status check (once per polling interval)
-    HA->>Ruvie: is the living room light on?
-    Ruvie->>Pad: forward
-    Pad-->>Ruvie: it is off
-    Ruvie-->>HA: it is off
-
-    Note over HA,Pad: Control (when you press a button)
-    HA->>Ruvie: turn the living room light on
-    Ruvie->>Pad: forward
-    Pad-->>Ruvie: done
-    Ruvie-->>HA: done
-```
+- **First connection** — sign in with your ID and password and receive how to
+  reach your wall-pad.
+- **Status check** — every polling interval, Home Assistant asks the Ruvie
+  server for each device's state.
+- **Control** — pressing a button sends the command to the wall-pad through the
+  Ruvie server.
 
 The wall-pad never announces changes on its own, so Home Assistant asks at a
-fixed rhythm. That rhythm is the **polling interval**.
+fixed rhythm — the **polling interval** below.
 
 ## Supported devices
 
